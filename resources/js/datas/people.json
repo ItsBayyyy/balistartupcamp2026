@@ -1,16 +1,52 @@
 {
     "speakers": [
-        { "name": "", "role": "Startup Founder", "image": "" },
-        { "name": "", "role": "Investor & Venture Builder", "image": "" },
-        { "name": "", "role": "Product Leader", "image": "" }
+        {
+            "name": "I Wayan Indra Adhi Suputra, S.Kom.",
+            "role": "Founder, Djoin.id",
+            "image": ""
+        },
+        {
+            "name": "Erlangga Bayu",
+            "role": "Narasumber",
+            "image": ""
+        },
+        {
+            "name": "",
+            "role": "Narasumber",
+            "image": ""
+        }
     ],
     "mentors": [
-        { "name": "", "role": "Business & Go-to-Market", "image": "" },
-        { "name": "", "role": "Product & Tech", "image": "" },
-        { "name": "", "role": "UI/UX Design", "image": "" },
-        { "name": "", "role": "Finance & Business Model", "image": "" },
-        { "name": "", "role": "Marketing & Growth", "image": "" },
-        { "name": "", "role": "Pitching & Storytelling", "image": "" }
+        {
+            "name": "Ayu Satya Kartika, S.E., S.S., M.Sc.",
+            "role": "Business Development, Primakara University",
+            "image": ""
+        },
+        {
+            "name": "Gede Rama Pradana Suharma Yuda Putra",
+            "role": "Founder, PT Sarana Digital Solusindo",
+            "image": ""
+        },
+        {
+            "name": "I Made Sume Mertha, S.Kom.",
+            "role": "Founder, SK Revenue Growth",
+            "image": ""
+        },
+        {
+            "name": "Ida Bagus Ardhi Putra, S.Kom., M.Pd.",
+            "role": "Direktur, Inkubator Bisnis Primakara",
+            "image": ""
+        },
+        {
+            "name": "Indria Trisni Puspita",
+            "role": "Business Community Lead, Telkom AI Center of Excellence",
+            "image": ""
+        },
+        {
+            "name": "Tetsuya Aisyah Rayanti, S.Pt.",
+            "role": "Founder, PANAK.ID",
+            "image": ""
+        }
     ],
     "sponsors": []
 }

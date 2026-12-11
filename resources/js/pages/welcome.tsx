@@ -98,7 +98,7 @@ export default function Welcome() {
                                     Bali Startup <br /> Camp 2026
                                 </h1>
                                 <p className="font-space max-w-xl text-sm text-white opacity-80 sm:text-base md:text-lg">
-                                    Temukan, bangun, dan luncurkan startup impianmu dalam 3 hari penuh inovasi, mentorship & kolaborasi nyata di Bali.
+                                    Ideas to Reality: wujudkan ide startupmu jadi prototipe nyata dalam 3 hari workshop, mentoring & pitching di Bali.
                                 </p>
                             </div>
                             {/* TITLE HERO */}
