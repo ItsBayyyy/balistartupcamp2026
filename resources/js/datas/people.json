@@ -1,0 +1,16 @@
+{
+    "speakers": [
+        { "name": "", "role": "Startup Founder", "image": "" },
+        { "name": "", "role": "Investor & Venture Builder", "image": "" },
+        { "name": "", "role": "Product Leader", "image": "" }
+    ],
+    "mentors": [
+        { "name": "", "role": "Business & Go-to-Market", "image": "" },
+        { "name": "", "role": "Product & Tech", "image": "" },
+        { "name": "", "role": "UI/UX Design", "image": "" },
+        { "name": "", "role": "Finance & Business Model", "image": "" },
+        { "name": "", "role": "Marketing & Growth", "image": "" },
+        { "name": "", "role": "Pitching & Storytelling", "image": "" }
+    ],
+    "sponsors": []
+}
