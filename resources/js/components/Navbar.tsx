@@ -3,7 +3,7 @@
 import Event from '@/datas/event.json';
 import gsap from 'gsap';
 import { useLenis } from 'lenis/react';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 const NAV_ITEMS = [
     { id: 'about', label: 'About Event' },
@@ -13,6 +13,14 @@ const NAV_ITEMS = [
     { id: 'schedule', label: 'Event Timeline' },
     { id: 'sponsor', label: 'Sponsors' },
     { id: 'faq', label: 'FAQ' },
+];
+
+const SOCIAL_LINKS = [
+    { label: 'balistartup.com', href: Event.socials.website },
+    { label: 'Instagram', href: Event.socials.instagram },
+    { label: 'Facebook', href: Event.socials.facebook },
+    { label: 'Youtube', href: Event.socials.youtube },
+    { label: 'Tiktok', href: Event.socials.tiktok },
 ];
 
 export default function Navbar({ scrollToSection }: { scrollToSection: (sectionId: string) => void }) {
@@ -135,61 +143,36 @@ export default function Navbar({ scrollToSection }: { scrollToSection: (sectionI
                 </div>
 
                 {/* NAVIGATION LIST */}
-                <div ref={menuLinksRef} className="flex w-full flex-col items-start justify-start gap-5 px-8 sm:gap-7 md:ps-0 md:pe-20 lg:gap-9">
-                    {NAV_ITEMS.map((item) => (
-                        <button
-                            key={item.id}
-                            onClick={() => hanlderNavigate(item.id)}
-                            className="font-space alink cursor-pointer text-3xl font-medium text-white transition hover:opacity-70 sm:text-4xl md:text-5xl"
-                        >
-                            {item.label}
-                        </button>
-                    ))}
+                <div ref={menuLinksRef} className="flex w-full flex-col items-start justify-start gap-8 px-8 sm:gap-10 md:ps-0 md:pe-20 lg:gap-12">
+                    {/* Hovering one link dims the rest; colour is used instead of opacity because GSAP owns the links' inline opacity. */}
+                    <div className="group/nav flex flex-col items-start gap-5 sm:gap-7 lg:gap-9">
+                        {NAV_ITEMS.map((item) => (
+                            <button
+                                key={item.id}
+                                onClick={() => hanlderNavigate(item.id)}
+                                className="font-space alink group/link flex cursor-pointer items-center text-3xl font-medium text-white transition-colors duration-300 group-hover/nav:text-white/35 hover:!text-white focus-visible:!text-white focus-visible:outline-none sm:text-4xl md:text-5xl"
+                            >
+                                <span className="mr-0 h-[3px] w-0 rounded-full bg-[#224efe] transition-all duration-300 group-hover/link:mr-4 group-hover/link:w-8 group-focus-visible/link:mr-4 group-focus-visible/link:w-8 md:group-hover/link:mr-5 md:group-hover/link:w-12"></span>
+                                {item.label}
+                            </button>
+                        ))}
+                    </div>
                     <div ref={socialRef} className="hidden w-full flex-row items-center justify-between gap-3 sm:flex">
-                        <a
-                            href={Event.socials.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-space hidden text-xl font-medium text-white md:flex"
-                        >
-                            balistartup.com
-                        </a>
-                        <span className="font-space text-xl font-medium text-white">|</span>
-                        <a
-                            href={Event.socials.instagram}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-space text-xl font-medium text-white"
-                        >
-                            Instagram
-                        </a>
-                        <span className="font-space text-xl font-medium text-white">|</span>
-                        <a
-                            href={Event.socials.facebook}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-space text-xl font-medium text-white"
-                        >
-                            Facebook
-                        </a>
-                        <span className="font-space flex text-xl font-medium text-white">|</span>
-                        <a
-                            href={Event.socials.youtube}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-space flex text-xl font-medium text-white"
-                        >
-                            Youtube
-                        </a>
-                        <span className="font-space text-xl font-medium text-white">|</span>
-                        <a
-                            href={Event.socials.tiktok}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-space text-xl font-medium text-white"
-                        >
-                            Tiktok
-                        </a>
+                        {SOCIAL_LINKS.map((social, index) => (
+                            <Fragment key={social.label}>
+                                {index > 0 && (
+                                    <span className={`font-space text-xl font-medium text-white/40 ${index === 1 ? 'hidden md:flex' : ''}`}>|</span>
+                                )}
+                                <a
+                                    href={social.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`font-space relative text-xl font-medium text-white transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-[#224efe] after:transition-all after:duration-300 hover:text-[#7d98ff] hover:after:w-full focus-visible:text-[#7d98ff] focus-visible:outline-none focus-visible:after:w-full ${index === 0 ? 'hidden md:flex' : ''}`}
+                                >
+                                    {social.label}
+                                </a>
+                            </Fragment>
+                        ))}
                     </div>
                 </div>
 
@@ -197,7 +180,7 @@ export default function Navbar({ scrollToSection }: { scrollToSection: (sectionI
                 <button
                     onClick={handleMenuToggle}
                     aria-label="Tutup menu"
-                    className="absolute top-8 right-12 cursor-pointer text-3xl text-white transition-colors hover:text-gray-300 sm:text-4xl md:text-5xl"
+                    className="absolute top-8 right-12 cursor-pointer text-3xl text-white transition duration-300 hover:rotate-90 hover:text-[#7d98ff] sm:text-4xl md:text-5xl"
                 >
                     X
                 </button>
